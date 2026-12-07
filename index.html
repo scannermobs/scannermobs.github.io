@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
 	<meta name="description" content="Ben Crossman is a freelance web designer and developer with 20+ years’ experience. Accessible websites, lean WordPress themes and practical repairs. £55 per hour." />
 	<link rel="canonical" href="https://scannermobs.github.io/" />
-	<link rel="icon" href="mark.svg">
+	<link id="site-icon" rel="icon" type="image/svg+xml" href="mark.svg">
 	<meta name="google-site-verification" content="n1WSlLInDBIldROqWOqXb00hK2FQsGOu9plxdaraeIQ" />
 	<meta property="og:title" content="Ben Crossman - Freelance Web Designer and Developer" />
 	<meta property="og:description" content="UK-based freelance designer and developer working worldwide on accessible websites, custom WordPress themes, site repairs and iOS apps." />
@@ -47,17 +47,37 @@
 		}
 	}
 	</script>
-	<link rel="stylesheet" href="portfolio.css">
+	<script>
+    try {
+      const theme = localStorage.getItem('portfolio-theme')
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+    } catch { /* The device preference applies when storage is unavailable. */ }
+  </script>
+  <link rel="stylesheet" href="portfolio.css">
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Ben Crossman</a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#approach">Approach</a><a href="#rates">Pricing</a><a href="#contact">Contact ↗</a></nav></header>
+<header><a class="brand" href="#top"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 112 120"><g fill="currentColor">
+    <path d="M12 23C12 17 16 13 22 12L27 12C32 14 35 17 35 23C35 30 30 35 23 35C16 35 11 30 12 23Z"/>
+    <path d="M42 13Q47 11 55 10C72 7 89 17 89 34C90 45 82 53 71 57C86 58 98 67 96 83Q95 93 86 100C77 107 65 110 52 109L34 109L15 107L16 87L17 68L17 56L18 44L32 41L31 64L30 93L54 93C69 93 79 87 78 79C77 71 64 68 49 69L47 55C62 51 73 45 72 36C71 26 58 23 45 29Z"/>
+  </g></svg>Ben Crossman</a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#approach">Approach</a><a href="#rates">Pricing</a><a href="#contact">Contact ↗</a></nav>
+<label class="theme" hidden>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+  </svg>
+  <select id="theme-choice" aria-label="Colour theme">
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label></header>
 <main id="main"><section class="hero"><div><small>Freelance designer &amp; developer</small>
 <h1>Thoughtful<br><em>websites.</em></h1>
-<p>I’m Ben Crossman. I design, build and repair accessible websites for businesses, startups, charities and agencies.</p>
+<p>I’m Ben Crossman. I design, build and repair modern, performant, accessible websites for individuals, startups, charities and agencies.</p>
 <a class="button" href="mailto:ben.r.crossman@gmail.com">Discuss a project ↗</a></div>
-<figure><img src="contours.svg" width="440" height="360" alt=""><figcaption>Contour study <span>Generative artwork</span></figcaption></figure></section>
-<div class="strip"><strong>20+ years’ experience</strong><span>UK-based · Working worldwide</span><a href="#rates">£55 per hour ↓</a></div>
+<div class="hero-art"><img src="connection.webp" srcset="connection-600.webp 600w, connection.webp 1200w" sizes="(max-width: 52rem) min(90vw, 32rem), min(43vw, 34rem)" width="1200" height="900" alt="Two abstract figures reach towards each other, their geometric forms overlapping in a textured print."></div></section>
+<div class="strip"><strong>20+ years’ experience</strong><span>Made in the UK · Working worldwide</span><a href="#rates">Flat-rate £55 per hour ↓</a></div>
 <section id="services"><small>Services</small><h2 id="services-heading">What I can help with.</h2><div class="grid"><article><h3>Web design &amp; static sites</h3><p>A clear, responsive home for your business or idea. I shape the layout around your content and can build a lightweight static site when you don’t need an editing system.</p></article>
 <article><h3>Custom WordPress</h3><p>Lean custom themes, block patterns and Full Site Editing that give editors control over pages and layouts. I also adapt plugins and WooCommerce templates to fit the job.</p></article>
 <article><h3>Repairs &amp; overhauls</h3><p>A menu that breaks on mobile? A site nobody wants to update? I investigate what’s going wrong, explain the options and carry out a targeted repair or a wider rebuild.</p></article>
@@ -65,8 +85,24 @@
 <article><h3>EmDash CMS</h3><p>I’m building personal projects with EmDash, the open-source CMS built on Astro. Editors can manage content and preview changes while the front end stays tailored to the site. Cloudflare is one hosting option.</p></article>
 <article><h3>Agency &amp; team support</h3><p>Bring me in for a design, a front-end build or the awkward last stretch of an existing project. I can work within your theme, codebase and team’s way of working.</p></article></div></section>
 <section id="approach" class="split"><div><small>Approach</small><h2>Care in the details.</h2></div><div><p>I start with the people who use your site and the people who maintain it. That means checking the small things too, from where keyboard focus lands to how a heading wraps on a phone.</p><p>I use modern tools, including AI agents, to explore options and investigate problems. I review and test the work myself and explain the decisions that affect your site.</p></div></section>
-<section id="rates" class="split rate"><div><small>Pricing</small><h2>£55 <i>/ hour</i></h2></div><div><p>Small fixes and ongoing work have no minimum charge. For a larger project with a clear scope, I can offer a fixed quote.</p><p>We’ll agree the expected cost before I start and discuss changes, hosting or licence fees before they affect your budget.</p></div></section>
+<section id="rates" class="split rate"><div><small>Pricing</small><h2>£55 <i>/ hour</i></h2></div><div><p>I'm a big believer in transparent pricing. For larger projects with clear scope, I can offer a fixed quote.</p><p>We’ll agree the expected cost before I start and discuss changes, hosting or licence fees before they affect your budget.</p></div></section>
 <section class="split" id="ios"><div><small>Alongside the web</small><h2 id="ios-heading">iOS development.</h2></div><div><p>I also build apps for iPhone and iPad. Have an idea or an existing app that needs attention? Tell me what you’re working on.</p><a href="#privacy">App support and privacy ↓</a></div></section>
 <section id="contact"><small>Contact</small><h2 id="contact-heading">Let’s talk.</h2><p>Send me your brief, a link or the problem you’re trying to solve.</p><a class="email" href="mailto:ben.r.crossman@gmail.com">ben.r.crossman@gmail.com ↗</a></section>
 <section id="privacy"><h2>App support &amp; privacy</h2><p>For support, <a href="mailto:ben.r.crossman@gmail.com">email me</a> with the app name, your device and a description of the issue.</p><p>My apps do not collect, sell or share personal data unless stated in the app or its App Store listing. Settings and content stay on your device unless the app says otherwise. I do not use app data for advertising or tracking. I use support messages only to respond to your enquiry and retain them only as long as needed for that and reasonable follow-up.</p></section></main>
-<footer>Ben Crossman <a href="https://www.linkedin.com/in/ben-r-crossman/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></footer></body></html>
+<footer>Ben Crossman <a href="https://www.linkedin.com/in/ben-r-crossman/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></footer><script>
+  const choice = document.getElementById('theme-choice')
+  choice.value = document.documentElement.dataset.theme || 'system'
+  const siteIcon = document.getElementById('site-icon')
+  function updateIcon() {
+    siteIcon.href = choice.value === 'system' ? 'mark.svg' : 'mark-' + choice.value + '.svg'
+  }
+  updateIcon()
+  choice.parentElement.hidden = false
+  choice.addEventListener('change', () => {
+    document.documentElement.dataset.theme = choice.value
+    updateIcon()
+    try {
+      localStorage.setItem('portfolio-theme', choice.value)
+    } catch { /* The choice still applies for this visit. */ }
+  })
+</script></body></html>
