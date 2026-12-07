@@ -26,7 +26,7 @@ window.addEventListener('pointermove', event => {
 
   const target = event.target
   const link = target.closest('a[href]')
-  if (target.closest('select, input, textarea, [contenteditable]')) {
+  if (target.closest('#cafe-room, dialog, button, select, input, textarea, [contenteditable]')) {
     hideDisc()
     return
   }

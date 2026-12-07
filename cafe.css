@@ -1,0 +1,43 @@
+#view-switch:not([hidden]) { display: flex; }
+#view-switch { position: fixed; z-index: 12; top: max(.8rem,env(safe-area-inset-top)); right: .8rem; padding: 3px; border-radius: 2rem; background: #f7f2e6; border: 1px solid #6a6855; box-shadow: 0 3px 16px #211e1830; }
+#view-switch button { border: 0; border-radius: inherit; font: 600 .78rem/1.2 system-ui,sans-serif; color: #334038; background: transparent; padding: .55rem .85rem; cursor: pointer; }
+#view-switch [aria-pressed=true] { background: #304438; color: white; }
+#cafe-room { position: fixed; inset: 0; z-index: 10; background: #332e24; }
+html:has(#cafe-room:not([hidden])) { overflow: hidden; }
+#room-world,#room-world canvas { width: 100%; height: 100%; display: block; }
+#room-world::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 47% 45%,transparent 45%,#271b153d 100%); }
+#menu-target { position:absolute; background:transparent; border:0; cursor:zoom-in; }
+#menu-target[aria-pressed=true] { cursor:zoom-out; }
+#room-status:not(:empty) { position:absolute; top:4rem; left:1rem; color:white; }
+#cafe-room, #room-world canvas { cursor: default; }
+html:has(#cafe-room:not([hidden])) .cursor-disc { display: none; }
+.cafe-target:not([aria-pressed=true])::after {
+  content: '↗';
+  position: absolute;
+  right: .28rem;
+  bottom: .28rem;
+  display: grid;
+  place-items: center;
+  width: 1.18rem;
+  height: 1.18rem;
+  border: 1px solid #816f51;
+  border-radius: 50%;
+  background: #f3e8cf;
+  color: #364339;
+  font: 400 .86rem/1 system-ui,sans-serif;
+  box-shadow: 0 1px 5px #241e1890;
+}
+.cafe-target:not([aria-pressed=true]):is(:hover,:focus-visible)::after {
+  content: attr(data-hint) ' ↗';
+  width: auto;
+  padding-inline: .55rem;
+  border-radius: 1rem;
+  font-size: .73rem;
+}
+
+.cafe-target { position:absolute; background:transparent; border:0; cursor:zoom-in; }
+.cafe-target[aria-pressed=true] { cursor:zoom-out; touch-action:none; }
+.reading-links { position:absolute; bottom:1rem; left:50%; transform:translateX(-50%); }
+.reading-links a:not([hidden]) { display:inline-block; padding:.4rem .7rem; margin:.2rem; border-radius:1rem; color:#39332c; background:#f7f2e6; font:.8rem system-ui,sans-serif; }
+#room-world canvas { cursor: grab; touch-action: none; }
+#room-world canvas.is-grabbing { cursor: grabbing; }
