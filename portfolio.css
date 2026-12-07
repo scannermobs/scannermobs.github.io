@@ -33,7 +33,15 @@ h3 { line-height: 1.2; letter-spacing: -.035em; margin-bottom: .65rem; }
 p { max-width: 59ch; }
 p + p, p + a { margin-top: .9rem; }
 .button { display: inline-block; margin-top: 1.5rem; background: var(--ink); color: var(--paper); border-radius: 2rem; padding: .7rem 1.3rem; text-decoration: none; }
-.button:hover { background: light-dark(#405326, #dfff69); }
+@media (hover: hover) {
+  .button:hover {
+    background: color-mix(in srgb, var(--ink) 89%, var(--paper));
+    box-shadow: 0 3px 9px rgb(0 0 0 / .14);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 180ms ease-out, box-shadow 180ms ease-out; }
+}
 .hero-art { overflow: hidden; border-radius: .7rem; }
 .hero-art img { width: 100%; height: auto; display: block; }
 .strip, .split:not(.rate), #privacy, footer { border-top: 1px solid var(--rule); }
