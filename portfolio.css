@@ -2,7 +2,7 @@
   color-scheme: light dark;
   --ink: light-dark(#20251e, #f1f3e6);
   --paper: light-dark(#f7f6ee, #181c17);
-  --lime: #dafa60;
+  --highlight: #f4d336;
   --rule: light-dark(#b9bdb1, #626b5a);
   color: var(--ink);
   background: var(--paper);
@@ -41,11 +41,11 @@ p + p, p + a { margin-top: .9rem; }
 .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
 article { border-top: 2px solid var(--ink); padding-top: 1rem; }
 .rate, #contact { padding-inline: clamp(1rem,4vw,4rem); border-radius: .7rem; }
-.rate { color: #20251e; background: var(--lime); }
+.rate { color: #20251e; background: var(--highlight); }
 .rate + .split { border-top: 0; }
 .rate i { font: italic .55em Georgia, serif; }
 #contact { background: light-dark(#20251e, #303a2a); color: #f7f6ee; }
-.email { display: inline-block; font-size: clamp(1rem,3vw,2rem); color: var(--lime); overflow-wrap: anywhere; }
+.email { display: inline-block; font-size: clamp(1rem,3vw,2rem); color: var(--highlight); overflow-wrap: anywhere; }
 #privacy { margin-top: 2.5rem; font-size: .9rem; }
 #privacy h2 { font-size: 1.65rem; }
 footer { font-size: .86rem; }
