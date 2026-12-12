@@ -7,7 +7,7 @@ let idleTimer
 function resetIdleTimer() {
   clearTimeout(idleTimer)
   delete disc.dataset.idle
-  if (!disc.hidden) idleTimer = setTimeout(() => { disc.dataset.idle = 'true' }, 3000)
+  if (!disc.hidden) idleTimer = setTimeout(() => { disc.dataset.idle = 'true' }, 1000)
 }
 
 function hideDisc() {
