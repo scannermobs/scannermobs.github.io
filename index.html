@@ -105,14 +105,15 @@
   const choice = document.getElementById('theme-choice')
   choice.value = document.documentElement.dataset.theme || 'system'
   const siteIcon = document.getElementById('site-icon')
-  function updateIcon() {
-    siteIcon.href = choice.value === 'system' ? 'mark.svg' : 'mark-' + choice.value + '.svg'
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+  function updateIcon({ matches }) {
+    siteIcon.href = matches ? 'mark-dark.svg' : 'mark-light.svg'
   }
-  updateIcon()
+  updateIcon(systemTheme)
+  systemTheme.addEventListener('change', updateIcon)
   choice.parentElement.hidden = false
   choice.addEventListener('change', () => {
     document.documentElement.dataset.theme = choice.value
-    updateIcon()
     try {
       localStorage.setItem('portfolio-theme', choice.value)
     } catch { /* The choice still applies for this visit. */ }
