@@ -71,6 +71,7 @@ article { border-top: 2px solid var(--ink); padding-top: 1rem; }
 .email { display: inline-block; font-size: clamp(1rem,3vw,2rem); color: var(--highlight); overflow-wrap: anywhere; }
 #privacy { margin-top: 2.5rem; font-size: .9rem; }
 #privacy h2 { font-size: 1.65rem; }
+#privacy p { max-width: none; }
 footer { font-size: .86rem; }
 @media(max-width: 52rem) {
   .grid { grid-template-columns: repeat(2,1fr); }
